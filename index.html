@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero">
+    <h1>So‘nggi yangiliklar va tezkor xabarlar</h1>
+    <p>Eng qiziqarli voqealar, tahlillar va yangilanishlar shu yerda.</p>
+</div>
+
+<div class="grid">
+    {% for blog in blogs %}
+    <article class="card">
+        <div class="meta">
+            <span>{{ blog.created_at|date:"d M Y" }}</span>
+            <span>Yangilik</span>
+        </div>
+        <h2>{{ blog.title }}</h2>
+        <p>{{ blog.shortdesc }}</p>
+        <a class="btn btn-primary" href="/blogs/{{ blog.id }}">Batafsil o‘qish</a>
+    </article>
+    {% empty %}
+    <div class="card">
+        <h2>Hozircha maqolalar yo‘q</h2>
+        <p>Yangi yozuvlar qo‘shilganda ular bu yerda chiqadi.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

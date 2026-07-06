@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yangiliklar sayti</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'myblogapp/css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="/">Yangiliklar</a>
+            <nav class="nav-links">
+                <a href="/">Bosh sahifa</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 Yangiliklar sayti. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+</body>
+</html>

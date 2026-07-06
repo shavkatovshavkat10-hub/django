@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Maqolani tahrirlash</h1>
+    <p class="lead">Matningizni yangi va chiroyli formatda yangilang.</p>
+    <form action="/blogs/{{ blog.id }}/edit" method="POST">
+        {% csrf_token %}
+        <label for="title">Sarlavha</label>
+        <input id="title" type="text" name="title" value="{{ blog.title }}" required>
+
+        <label for="short">Qisqacha matn</label>
+        <textarea id="short" rows="4" name="short" required>{{ blog.shortdesc }}</textarea>
+
+        <label for="long">To‘liq matn</label>
+        <textarea id="long" rows="10" name="long" required>{{ blog.longdesc }}</textarea>
+
+        <button type="submit">Saqlash</button>
+    </form>
+</div>
+{% endblock %}
